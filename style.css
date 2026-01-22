@@ -1,0 +1,252 @@
+/* --- CSS RESET & VARIABEL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --warna-utama: #2c3e50;
+    --warna-aksen: #e74c3c;
+    --warna-bg: #f4f7f6;
+    --warna-putih: #ffffff;
+    --warna-teks: #333333;
+    --transisi: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--warna-bg);
+    color: var(--warna-teks);
+    line-height: 1.6;
+}
+
+/* --- HEADER & NAVIGASI --- */
+header {
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--warna-aksen);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: var(--warna-putih);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transisi);
+}
+
+nav ul li a:hover {
+    color: var(--warna-aksen);
+}
+
+/* --- LAYOUT UTAMA --- */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-content {
+    flex: 3;
+    min-width: 300px;
+}
+
+.sidebar {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* --- TIPOGRAFI --- */
+.topik {
+    font-size: 1.8rem;
+    color: var(--warna-utama);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--warna-aksen);
+    display: inline-block;
+}
+
+/* --- POST UTAMA --- */
+.post-utama {
+    background: var(--warna-putih);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+}
+
+.post-utama img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: var(--transisi);
+}
+
+.post-utama img:hover {
+    transform: scale(1.02);
+}
+
+.post-utama h2 {
+    margin: 20px 0 10px;
+    font-size: 1.8rem;
+}
+
+.meta {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.btn-read {
+    display: inline-block;
+    background: var(--warna-aksen);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: var(--transisi);
+}
+
+.btn-read:hover {
+    background: #c0392b;
+    transform: translateY(-3px);
+}
+
+/* --- GRID BERITA LAINNYA --- */
+.grid-berita {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--warna-putih);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: var(--transisi);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+/* --- SIDEBAR WIDGETS --- */
+.widget {
+    background: var(--warna-putih);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.widget h3 {
+    border-bottom: 2px solid var(--warna-utama);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.widget ul {
+    list-style: none;
+}
+
+.widget ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.widget ul li a {
+    text-decoration: none;
+    color: var(--warna-teks);
+    transition: var(--transisi);
+}
+
+.widget ul li a:hover {
+    color: var(--warna-aksen);
+    padding-left: 5px;
+}
+
+/* Tags Style */
+.tags span {
+    display: inline-block;
+    background: #eee;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin: 5px 2px;
+    cursor: pointer;
+}
+
+.tags span:hover {
+    background: var(--warna-utama);
+    color: white;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: var(--warna-utama);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        margin-top: 15px;
+    }
+    
+    .main-content, .sidebar {
+        flex: 100%;
+    }
+}
